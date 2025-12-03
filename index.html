@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Punjab Kitchen</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent-1: #ff6f61; /* coral */
+  --accent-2: #ff3d3d; /* deeper */
+  --accent-3: #ffb86b; /* warm */
+  --success: #16a34a;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 6px 18px rgba(16,24,40,0.08);
+  --radius: 12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+}
+
+/* Header / Nav */
+.header {
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  color:white;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:60;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+.brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.logo {
+  width:56px;
+  height:56px;
+  border-radius:10px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+}
+.brand h1{
+  font-size:1.25rem;
+  margin:0;
+  letter-spacing:0.2px;
+}
+.header-right{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+/* controls */
+.search-wrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,0.12);
+  padding:6px 8px;
+  border-radius:10px;
+  backdrop-filter: blur(4px);
+}
+.search-wrap input{
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  width:220px;
+  font-weight:500;
+}
+.icon-btn{
+  border:0;
+  background:transparent;
+  color:white;
+  cursor:pointer;
+  padding:8px;
+  border-radius:8px;
+}
+.icon-btn:hover{ background: rgba(255,255,255,0.08); }
+
+/* Main layout */
+.container{ max-width:1200px; margin:22px auto; padding:0 18px; }
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:20px;
+  align-items:stretch;
+  margin-bottom:20px;
+}
+@media(max-width:980px){ .hero{ grid-template-columns:1fr; } }
+
+.slider {
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  min-height:260px;
+}
+.slide {
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  transform:translateX(100%);
+  transition: transform 700ms cubic-bezier(.2,.9,.3,1), opacity 500ms;
+  opacity:0;
+}
+.slide.active{ transform:translateX(0); opacity:1; }
+.slide.out-left{ transform: translateX(-100%); opacity:0; }
+
+/* slider overlay text */
+.slide-overlay{
+  position:absolute;
+  left:18px;
+  bottom:18px;
+  color:white;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+}
+.slide-overlay h2{ margin:0; font-size:1.6rem; font-weight:700; }
+.slide-overlay p{ margin:6px 0 0; font-weight:500; }
+
+/* Right card (quick actions) */
+.quick{
+  background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+  padding:18px;
+  border-radius:14px;
+  box-shadow: var(--shadow);
+}
+.quick h3{ margin:0 0 10px 0; color: #0f172a; }
+.controls{ display:flex; gap:8px; flex-wrap:wrap; }
+.btn{
+  border:0; padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:600;
+  box-shadow: 0 6px 14px rgba(16,24,40,0.06);
+}
+.btn-primary{ background: linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; }
+.btn-ghost{ background:transparent; border:1px solid rgba(15,23,42,0.06); color:#0f172a; }
+
+/* Filters */
+.filters{ display:flex; gap:8px; margin:18px 0 6px; flex-wrap:wrap; }
+.filter-btn{
+  padding:8px 12px; border-radius:999px; border:1px solid rgba(15,23,42,0.06); cursor:pointer;
+  background:white; font-weight:600;
+}
+.filter-btn.active{ background: linear-gradient(90deg,var(--accent-1),var(--accent-3)); color:white; border:0; box-shadow:0 8px 20px rgba(255,111,97,0.12); }
+
+/* Menu grid */
+.menu-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap:18px;
+  margin-top:8px;
+}
+.card{
+  background:var(--card);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  transition: transform 250ms, box-shadow 250ms;
+  display:flex;
+  flex-direction:column;
+}
+.card:hover{ transform: translateY(-6px); box-shadow: 0 12px 28px rgba(16,24,40,0.12); }
+.card .media{ height:150px; background-size:cover; background-position:center; }
+.card .body{ padding:12px 14px; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+.card h4{ margin:0 0 6px 0; font-size:1.05rem; }
+.meta{ display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--muted); font-weight:600; }
+.badge{
+  padding:6px 8px; border-radius:999px; font-weight:700; font-size:0.85rem;
+}
+
+/* veg / nonveg */
+.badge.veg{ background: rgba(34,197,94,0.12); color: var(--success); border:1px solid rgba(34,197,94,0.12); }
+.badge.nonveg{ background: rgba(239,68,68,0.10); color:#b91c1c; border:1px solid rgba(239,68,68,0.06); }
+.price{ font-size:1rem; font-weight:800 }
+
+/* card actions */
+.actions{ display:flex; gap:8px; margin-top:10px; }
+.small-btn{ padding:8px 10px; border-radius:8px; border:0; cursor:pointer; font-weight:700; }
+.small-btn.add{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; }
+.small-btn.detail{ background:#f3f4f6; }
+
+/* cart panel */
+.cart-panel{
+  position:fixed;
+  right:18px;
+  top:80px;
+  width:340px;
+  max-width:92%;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow: 0 20px 60px rgba(2,6,23,0.24);
+  overflow:hidden;
+  transform: translateX(110%);
+  transition: transform 350ms cubic-bezier(.2,.9,.3,1);
+  z-index:80;
+}
+.cart-panel.open{ transform: translateX(0); }
+.cart-header{ padding:12px 14px; border-bottom:1px solid rgba(15,23,42,0.04); display:flex; justify-content:space-between; align-items:center; }
+.cart-list{ max-height:360px; overflow:auto; padding:12px; display:flex; flex-direction:column; gap:10px; }
+.cart-item{ display:flex; gap:10px; align-items:center; background: #fbfcff; padding:8px; border-radius:8px; }
+.cart-item img{ width:56px; height:56px; border-radius:8px; object-fit:cover; }
+.qty{ display:flex; gap:6px; align-items:center; }
+.qty button{ padding:6px 8px; border-radius:8px; border:0; background:#eef2ff; cursor:pointer; }
+
+/* footer */
+.footer{ text-align:center; margin:36px 0 80px; color:var(--muted); }
+
+/* Dark mode */
+body.dark{
+  --bg:#0b1220;
+  --card: #071021;
+  --muted:#94a3b8;
+  color:#e6eef8;
+}
+body.dark .header{ box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+body.dark .search-wrap input{ color:white; }
+body.dark .quick{ background: rgba(255,255,255,0.02); }
+
+/* small tweaks for mobile */
+@media(max-width:640px){
+  .header{ padding:12px; gap:8px; }
+  .search-wrap input{ width:120px; }
+  .hero{ gap:12px; }
+  .slide-overlay h2{ font-size:1.2rem; }
+  .brand h1{ font-size:1rem; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <div class="logo" aria-hidden>PK</div>
+    <div>
+      <h1>Punjab Kitchen</h1>
+      <div style="font-size:12px;opacity:0.9">Delicious. Fresh. Punjabi Flavour.</div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="search-wrap" role="search" title="Search food">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:0.9"><path d="M21 21l-4.35-4.35" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="white" stroke-width="2"/></svg>
+      <input id="search" placeholder="Search dishes..." aria-label="Search dishes">
+    </div>
+
+    <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode" aria-pressed="false">
+      <svg id="iconTheme" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <button id="cartBtn" class="icon-btn" aria-expanded="false" title="Open cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12L6 6z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1" fill="white"/><circle cx="18" cy="20" r="1" fill="white"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="slider" id="slider">
+      <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80');" data-title="Garlic Naan & Butter Chicken">
+        <div class="slide-overlay">
+          <h2>Authentic Punjabi Flavours</h2>
+          <p>Garlic Naan • Butter Chicken • Lively Tadka</p>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1604908177522-6c4f0d6d1d4d?auto=format&fit=crop&w=1400&q=80');" data-title="Crispy Samosa & Chai">
+        <div class="slide-overlay">
+          <h2>Street Snacks That Smile</h2>
+          <p>Samosa • Chole • Garam Masala Chai</p>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1604908177776-6fa1f2f5b6b0?auto=format&fit=crop&w=1400&q=80');" data-title="Lassi & Desserts">
+        <div class="slide-overlay">
+          <h2>Sweet Lassi & Desserts</h2>
+          <p>Thick Lassi • Gulab Jamun • Rabri</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="quick" aria-label="Quick actions">
+      <h3>Order Quickly</h3>
+      <div style="font-size:14px;color:var(--muted)">फिल्टर करें या सर्च करके तुरंत ऑर्डर करें।</div>
+
+      <div class="filters" role="toolbar" aria-label="Filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="veg">Veg</button>
+        <button class="filter-btn" data-filter="nonveg">Non-Veg</button>
+        <button class="filter-btn" data-filter="drinks">Drinks</button>
+      </div>
+
+      <div style="margin-top:8px;">
+        <button id="viewMenu" class="btn btn-primary">देखें मेनू</button>
+        <button id="openCartMobile" class="btn btn-ghost" style="margin-left:8px">कार्ट देखें</button>
+      </div>
+
+      <hr style="margin:12px 0; border:none; border-top:1px solid rgba(15,23,42,0.04)">
+
+      <div style="display:flex; gap:10px; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:12px;color:var(--muted)">डिलीवरी से पहले पेमेंट</div>
+          <div style="font-weight:800">Cash & Card Accepted</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:12px;color:var(--muted)">Avg. delivery</div>
+          <div style="font-weight:800">25-35 mins</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menuSection" aria-labelledby="menuHeading">
+    <h2 id="menuHeading" style="color:var(--accent-2); margin:8px 0 6px;">हमारा मेन्यू</h2>
+    <div style="color:var(--muted); margin-bottom:12px;">सभी व्यंजन ताज़ा और स्वादिष्ट — नीचे से ब्राउज़ करें या सर्च करें।</div>
+
+    <div id="menuGrid" class="menu-grid" role="list">
+      <!-- JavaScript will render items here -->
+    </div>
+
+    <div class="footer">
+      <p>&copy; <span id="year"></span> Punjab Kitchen — All Rights Reserved.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Cart Panel -->
+<aside id="cartPanel" class="cart-panel" aria-hidden="true">
+  <div class="cart-header">
+    <strong>आपका कार्ट</strong>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="clearCart" class="small-btn" title="Clear cart" style="background:#fff2f2;color:#b91c1c">Clear</button>
+      <button id="closeCart" class="small-btn" title="Close" style="background:#eef2ff">Close</button>
+    </div>
+  </div>
+  <div class="cart-list" id="cartList">
+    <!-- cart items -->
+  </div>
+  <div style="padding:12px; border-top:1px solid rgba(15,23,42,0.04); display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <div style="font-size:12px;color:var(--muted)">Total</div>
+      <div id="cartTotal" style="font-weight:900; font-size:1.1rem">₹0</div>
+    </div>
+    <div style="text-align:right;">
+      <button id="checkoutBtn" class="btn btn-primary">Checkout</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+/* ------------------------
+   Menu Data (sample)
+   ------------------------ */
+const menuData = [
+  { id:1, name:"Butter Chicken", category:"nonveg", price:299, img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80" },
+  { id:2, name:"Paneer Tikka", category:"veg", price:249, img:"https://images.unsplash.com/photo-1608751704809-2e6a5f4df9a9?auto=format&fit=crop&w=800&q=80" },
+  { id:3, name:"Amritsari Kulcha", category:"veg", price:129, img:"https://images.unsplash.com/photo-1604908177776-6fa1f2f5b6b0?auto=format&fit=crop&w=800&q=80" },
+  { id:4, name:"Chole Bhature", category:"veg", price:159, img:"https://images.unsplash.com/photo-1605475126806-76d8620f3f2b?auto=format&fit=crop&w=800&q=80" },
+  { id:5, name:"Tandoori Chicken", category:"nonveg", price:349, img:"https://images.unsplash.com/photo-1604908177522-6c4f0d6d1d4d?auto=format&fit=crop&w=800&q=80" },
+  { id:6, name:"Masala Dosa", category:"veg", price:139, img:"https://images.unsplash.com/photo-1604908177421-2e8e0b9d8f97?auto=format&fit=crop&w=800&q=80" },
+  { id:7, name:"Lassi (Sweet)", category:"drinks", price:89, img:"https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?auto=format&fit=crop&w=800&q=80" },
+  { id:8, name:"Masala Chai", category:"drinks", price:49, img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" },
+  { id:9, name:"Gulab Jamun", category:"veg", price:79, img:"https://images.unsplash.com/photo-1611691542786-1d6b2fd2f4f2?auto=format&fit=crop&w=800&q=80" },
+  { id:10, name:"Keema Pav", category:"nonveg", price:199, img:"https://images.unsplash.com/photo-1585238342028-96b4d6b6b91f?auto=format&fit=crop&w=800&q=80" }
+];
+
+/* ------------------------
+   Utility & State
+   ------------------------ */
+const menuGrid = document.getElementById('menuGrid');
+const searchInput = document.getElementById('search');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cartBtn = document.getElementById('cartBtn');
+const cartPanel = document.getElementById('cartPanel');
+const cartList = document.getElementById('cartList');
+const cartTotalEl = document.getElementById('cartTotal');
+const closeCart = document.getElementById('closeCart');
+const clearCartBtn = document.getElementById('clearCart');
+const checkoutBtn = document.getElementById('checkoutBtn');
+const viewMenuBtn = document.getElementById('viewMenu');
+const openCartMobile = document.getElementById('openCartMobile');
+
+let currentFilter = 'all';
+let cart = JSON.parse(localStorage.getItem('pk_cart') || '[]');
+let theme = localStorage.getItem('pk_theme') || 'light';
+
+/* ------------------------
+   Render Functions
+   ------------------------ */
+function renderMenu(list){
+  menuGrid.innerHTML = '';
+  if(list.length === 0){
+    menuGrid.innerHTML = '<div style="grid-column:1/-1;padding:18px;background:#fff;border-radius:10px;text-align:center;color:var(--muted)">कोई आइटम नहीं मिला</div>';
+    return;
+  }
+  list.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="media" style="background-image:url('${item.img}')"></div>
+      <div class="body">
+        <div>
+          <h4>${item.name}</h4>
+          <div class="meta">
+            <div class="badge ${item.category === 'veg' ? 'veg' : (item.category === 'nonveg'?'nonveg':'')}" aria-hidden>${item.category.toUpperCase()}</div>
+            <div class="price">₹${item.price}</div>
+          </div>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">Freshly prepared • Serves 1</div>
+        </div>
+        <div class="actions">
+          <button class="small-btn detail" data-id="${item.id}">Details</button>
+          <button class="small-btn add" data-id="${item.id}">Add to Cart</button>
+        </div>
+      </div>
+    `;
+    menuGrid.appendChild(card);
+  });
+}
+
+/* ------------------------
+   Filters & Search
+   ------------------------ */
+function applyFilters(){
+  const q = searchInput.value.trim().toLowerCase();
+  let filtered = menuData.filter(i => {
+    if(currentFilter !== 'all' && i.category !== currentFilter) return false;
+    if(q && !i.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  renderMenu(filtered);
+}
+
+/* ------------------------
+   Cart Logic
+   ------------------------ */
+function saveCart(){
+  localStorage.setItem('pk_cart', JSON.stringify(cart));
+  renderCart();
+}
+function renderCart(){
+  cartList.innerHTML = '';
+  if(cart.length === 0){
+    cartList.innerHTML = '<div style="padding:18px;color:var(--muted)">आपका कार्ट खाली है।</div>';
+    cartTotalEl.innerText = '₹0';
+    return;
+  }
+  let total = 0;
+  cart.forEach(ci => {
+    total += ci.price * ci.qty;
+    const el = document.createElement('div');
+    el.className = 'cart-item';
+    el.innerHTML = `
+      <img src="${ci.img}" alt="${ci.name}">
+      <div style="flex:1;">
+        <div style="font-weight:800">${ci.name}</div>
+        <div style="color:var(--muted); font-size:13px">₹${ci.price} x ${ci.qty} = ₹${ci.price*ci.qty}</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+        <div class="qty">
+          <button data-id="${ci.id}" class="dec">-</button>
+          <div style="min-width:20px; text-align:center;">${ci.qty}</div>
+          <button data-id="${ci.id}" class="inc">+</button>
+        </div>
+        <button data-id="${ci.id}" class="small-btn" style="background:transparent;border:0;color:#b91c1c">Remove</button>
+      </div>
+    `;
+    cartList.appendChild(el);
+  });
+  cartTotalEl.innerText = `₹${total}`;
+  // attach events
+  cartList.querySelectorAll('.inc').forEach(b=>{
+    b.addEventListener('click', ()=>{ updateQty(b.dataset.id, 1); });
+  });
+  cartList.querySelectorAll('.dec').forEach(b=>{
+    b.addEventListener('click', ()=>{ updateQty(b.dataset.id, -1); });
+  });
+  cartList.querySelectorAll('.small-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{ removeFromCart(b.dataset.id); });
+  });
+}
+function updateQty(id, delta){
+  const idx = cart.findIndex(c=>c.id==id);
+  if(idx>-1){
+    cart[idx].qty += delta;
+    if(cart[idx].qty <= 0) cart.splice(idx,1);
+    saveCart();
+  }
+}
+function removeFromCart(id){
+  cart = cart.filter(c=>c.id!=id);
+  saveCart();
+}
+function addToCart(id){
+  const item = menuData.find(m=>m.id==id);
+  if(!item) return;
+  const existing = cart.find(c=>c.id==id);
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({ id:item.id, name:item.name, price:item.price, qty:1, img:item.img });
+  }
+  saveCart();
+  openCartPanel();
+}
+
+/* ------------------------
+   Cart Panel Controls
+   ------------------------ */
+function openCartPanel(){
+  cartPanel.classList.add('open');
+  cartPanel.setAttribute('aria-hidden','false');
+  cartBtn.setAttribute('aria-expanded','true');
+}
+function closeCartPanel(){
+  cartPanel.classList.remove('open');
+  cartPanel.setAttribute('aria-hidden','true');
+  cartBtn.setAttribute('aria-expanded','false');
+}
+
+/* ------------------------
+   Theme Toggle
+   ------------------------ */
+function applyTheme(){
+  if(theme === 'dark'){
+    document.body.classList.add('dark');
+    document.getEleme
