@@ -11,9 +11,9 @@
   --bg:#f5f7fb;
   --card:#ffffff;
   --muted:#6b7280;
-  --accent-1: #ff6f61; /* coral */
-  --accent-2: #ff3d3d; /* deeper */
-  --accent-3: #ffb86b; /* warm */
+  --accent-1: #ff6f61;
+  --accent-2: #ff3d3d;
+  --accent-3: #ffb86b;
   --success: #16a34a;
   --glass: rgba(255,255,255,0.6);
   --shadow: 0 6px 18px rgba(16,24,40,0.08);
@@ -354,7 +354,7 @@ body.dark .quick{ background: rgba(255,255,255,0.02); }
   <div class="cart-header">
     <strong>आपका कार्ट</strong>
     <div style="display:flex; gap:8px; align-items:center;">
-      <button id="clearCart" class="small-btn" title="Clear cart" style="background:#fff2f2;color:#b91c1c">Clear</button>
+      <button id="clearCart" class="small-btn clear-cart-btn" title="Clear cart" style="background:#fff2f2;color:#b91c1c">Clear</button>
       <button id="closeCart" class="small-btn" title="Close" style="background:#eef2ff">Close</button>
     </div>
   </div>
@@ -486,7 +486,7 @@ function renderCart(){
           <div style="min-width:20px; text-align:center;">${ci.qty}</div>
           <button data-id="${ci.id}" class="inc">+</button>
         </div>
-        <button data-id="${ci.id}" class="small-btn" style="background:transparent;border:0;color:#b91c1c">Remove</button>
+        <button data-id="${ci.id}" class="remove-item small-btn" style="background:transparent;border:0;color:#b91c1c">Remove</button>
       </div>
     `;
     cartList.appendChild(el);
@@ -499,7 +499,7 @@ function renderCart(){
   cartList.querySelectorAll('.dec').forEach(b=>{
     b.addEventListener('click', ()=>{ updateQty(b.dataset.id, -1); });
   });
-  cartList.querySelectorAll('.small-btn').forEach(b=>{
+  cartList.querySelectorAll('.remove-item').forEach(b=>{
     b.addEventListener('click', ()=>{ removeFromCart(b.dataset.id); });
   });
 }
@@ -516,9 +516,10 @@ function removeFromCart(id){
   saveCart();
 }
 function addToCart(id){
-  const item = menuData.find(m=>m.id==id);
+  const numericId = Number(id);
+  const item = menuData.find(m=>m.id===numericId);
   if(!item) return;
-  const existing = cart.find(c=>c.id==id);
+  const existing = cart.find(c=>c.id===numericId);
   if(existing){
     existing.qty += 1;
   } else {
@@ -532,6 +533,7 @@ function addToCart(id){
    Cart Panel Controls
    ------------------------ */
 function openCartPanel(){
+  renderCart();
   cartPanel.classList.add('open');
   cartPanel.setAttribute('aria-hidden','false');
   cartBtn.setAttribute('aria-expanded','true');
@@ -547,5 +549,4 @@ function closeCartPanel(){
    ------------------------ */
 function applyTheme(){
   if(theme === 'dark'){
-    document.body.classList.add('dark');
-    document.getEleme
+    d
